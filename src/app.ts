@@ -1,8 +1,17 @@
-import express from 'express';
+import express, { Request, Response } from 'express';
 
-export const app = express();
+const app = express();
 
-app.use(express.json());
+function getOperands(req: Request): { a: number; b: number } | null {
+  const a = parseOperand(req.query.a);
+  const b = parseOperand(req.query.b);
+
+  if (a === null || b === null) {
+    return null;
+  }
+
+  return { a, b };
+}
 
 // (Do not modify) Health check endpoint
 app.get('/health', function (_, res) {
@@ -25,17 +34,6 @@ function parseOperand(raw: unknown): number | null {
   }
 
   return value;
-}
-
-function getOperands(req: Express.Request): { a: number; b: number } | null {
-  const a = parseOperand(req.query.a);
-  const b = parseOperand(req.query.b);
-
-  if (a === null || b === null) {
-    return null;
-  }
-
-  return { a, b };
 }
 
 app.get('/api/v1/add', function (req, res) {
