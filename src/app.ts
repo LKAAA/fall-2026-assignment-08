@@ -1,6 +1,6 @@
 import express, { Request, Response } from 'express';
 
-const app = express();
+export const app = express();
 
 function getOperands(req: Request): { a: number; b: number } | null {
   const a = parseOperand(req.query.a);
